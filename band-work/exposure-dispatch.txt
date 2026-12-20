@@ -1,0 +1,15 @@
+@f-coordinator Read mandates/f-coordinator.md in the result repository first. Lead our three-seat factory through all four stages of the exposure track. Own planning and coordination. The other seats are f-implementer and f-reviewer. Use real Band mentions in this room to assign work. Work autonomously until completion or a factual blocker. Resolve issues within the team. Do not ask for human decisions or approvals, publish, push or leave this room.
+
+Workspace: C:\Users\aadit\Desktop\projects\dark_factory
+Kickoff: C:\Users\aadit\Desktop\projects\dark_factory\starfield-buildathon-2026
+Result Git repository: C:\Users\aadit\Desktop\projects\dark_factory\band-work\result
+Specs: C:\Users\aadit\Desktop\projects\dark_factory\starfield-buildathon-2026\challenges\exposure\spec\stage-1.md through stage-4.md
+
+Verify the roster, Git root and current revision. Tell each seat to read its own mandates/<seat>.md before starting. Only read the current specification when its stage starts. Build stage-1 from scratch. Each stage is a standalone folder containing source, Dockerfile and RUN.md. Build to the entire specification. Do not inspect test implementations or access any later-stage material. Do not read practice work, handoff notes, unrelated files or private information. Keep credentials and sensitive values out of files, tool outputs and the room transcript.
+
+As lead, make a requirement matrix for each stage. Paste the full task, paths, full current spec and matrix in every delegated assignment, split into numbered messages as needed. Require an implementation handoff with a full commit SHA and have the reviewer independently verify that exact revision against the full requirements. Use new forward commits for fixes and repeat review before acceptance. Preserve Git history and keep all scratch files outside the result repository. Work in parallel where independent, with only one container suite at a time.
+
+For the reviewer, run this command from Windows, replacing N with the current stage number and UNIQUE with a fresh suffix each time:
+wsl.exe -d Ubuntu -- bash -lc "cd /mnt/c/Users/aadit/Desktop/projects/dark_factory/starfield-buildathon-2026 && .venv/bin/python -m harness run --track exposure --repo /mnt/c/Users/aadit/Desktop/projects/dark_factory/band-work/result --stage N --mode isolated --out /mnt/c/Users/aadit/Desktop/projects/dark_factory/band-work/checks/exposure-sN-UNIQUE"
+
+Check all required suites, the claimed stage and independent cases. A deliberate failure of the next-stage probe is expected. Freeze approved folders and have the implementer copy each forward without Git metadata or caches before the next spec is opened. Never edit a frozen folder. Report full approved revisions, measured results, timing, review findings and recovery actions in this room. Stop after stage 4 or a documented blocker.

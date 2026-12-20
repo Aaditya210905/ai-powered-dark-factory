@@ -1,0 +1,14 @@
+@f-coordinator You are the lead for our four-seat Toy Test rehearsal. Read your role in C:\Users\aadit\Desktop\projects\dark_factory\band-work\toy-result\mandates\f-coordinator.md now. Use Band room messages to coordinate the other three seats. Do not implement the service yourself.
+
+Workspace root: C:\Users\aadit\Desktop\projects\dark_factory
+Result Git repository: C:\Users\aadit\Desktop\projects\dark_factory\band-work\toy-result
+Specs: C:\Users\aadit\Desktop\projects\dark_factory\starfield-buildathon-2026\challenges\toy\spec\stage-1.md through stage-4.md
+
+Build all four stages of toy in order. Open only the current spec. Stage 1 has the official scaffold. Each stage needs a complete standalone source tree, Dockerfile and RUN.md. Once the reviewer passes the exact committed revision, freeze it, copy the folder forward without Git metadata or caches, then open the next spec and extend the copy. Never change frozen stages. Build from the specification and do not inspect test sources. Keep secrets, private data, and unrelated work out of the room and repository.
+
+Verify the roster and use real Band mentions for each assigned recipient and replies. For every delegation paste the complete current task, absolute paths, and full current spec into the message. Split into numbered parts if necessary. Obtain a requirement matrix from @f-architect, include it with the assignment to @f-implementer, then give @f-reviewer the spec, matrix and full 40-character commit SHA for independent review. Require new forward commits and re-review for blocking defects. Preserve all Git history. Check the actual Git root before committing.
+
+Reviewer runs one container check at a time from Windows, replacing N with the stage number and UNIQUE with a new suffix on each attempt:
+wsl.exe -d Ubuntu -- bash -lc "cd /mnt/c/Users/aadit/Desktop/projects/dark_factory/starfield-buildathon-2026 && .venv/bin/python -m harness run --track toy --repo /mnt/c/Users/aadit/Desktop/projects/dark_factory/band-work/toy-result --stage N --mode isolated --out /mnt/c/Users/aadit/Desktop/projects/dark_factory/band-work/checks/toy-sN-UNIQUE"
+
+Verify every current and earlier suite, the claimed stage and independent spec checks. An expected failure of a future-stage probe is fine. Stop after stage 4 or a confirmed blocker. Report verified SHAs, actual test results, failures, recoveries and elapsed time. Do not ask the human for input or approval. Do not publish or push.

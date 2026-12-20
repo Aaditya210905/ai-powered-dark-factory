@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 venv/
 node_modules/
+
+# Band workspaces have independent Git histories.
+/band-work/result/
+/band-work/exposure-result/
+/band-work/exposure-run-03/
+/band-work/toy-result/
+/band-work/checks/
